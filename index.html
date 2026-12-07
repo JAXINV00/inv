@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+	
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="theme-color" content="#581323">
@@ -60,9 +61,9 @@
 			left: 50%;
 			width: min(92vw, 430px);
 			aspect-ratio: 1;
-			border: 1px solid rgba(231, 201, 148, .14);
+			border: 1px solid rgba(255, 255, 255, .13);
 			border-radius: 50%;
-			box-shadow: 0 0 0 18px rgba(231, 201, 148, .035), 0 0 0 46px rgba(231, 201, 148, .025);
+			box-shadow: 0 0 0 18px rgba(255, 255, 255, .025), 0 0 0 46px rgba(255, 255, 255, .018);
 			content: "";
 			z-index: 0;
 			transform: translateX(-50%);
@@ -112,8 +113,8 @@
 			touch-action: manipulation;
 			animation: envelope-float 4s ease-in-out infinite;
 		}
-		.letter-envelope:focus-visible { outline: 3px solid #f0d8ae; outline-offset: 5px; }
-		.letter-envelope:hover { box-shadow: 0 24px 60px rgba(0, 0, 0, .4), 0 0 0 8px rgba(231, 201, 148, .12); }
+		.letter-envelope:focus-visible { outline: 2px solid rgba(255, 255, 255, .8); outline-offset: 4px; }
+		.letter-envelope:hover { box-shadow: 0 24px 60px rgba(0, 0, 0, .4); }
 		.letter-envelope::before, .letter-envelope::after {
 			position: absolute;
 			z-index: 2;
@@ -192,7 +193,7 @@
 		@keyframes letter-halo { 0%, 100% { transform: translateX(-50%) scale(.96); opacity: .7; } 50% { transform: translateX(-50%) scale(1.04); opacity: 1; } }
 		@keyframes letter-twinkle { 0%, 100% { opacity: .35; transform: scale(.8) rotate(-12deg); } 50% { opacity: 1; transform: scale(1.2) rotate(12deg); } }
 		@keyframes envelope-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-		@keyframes envelope-bloom { 45% { transform: scale(1.1); box-shadow: 0 26px 70px rgba(0, 0, 0, .48), 0 0 0 15px rgba(231, 201, 148, .18); } 100% { transform: scale(1); } }
+		@keyframes envelope-bloom { 45% { transform: scale(1.1); box-shadow: 0 26px 70px rgba(0, 0, 0, .48), 0 0 0 15px rgba(255, 255, 255, .12); } 100% { transform: scale(1); } }
 		@keyframes sparkle-burst { to { opacity: 0; transform: translate(var(--sparkle-x, 0), -32px) scale(1.8) rotate(35deg); } }
 
 		.music-controls {
@@ -240,8 +241,11 @@
 			border-radius: 50%;
 			background: var(--gold);
 			color: var(--wine);
-			font-size: 1.1rem;
 		}
+		.music-icon { width: 15px; height: 15px; fill: currentColor; }
+		.music-icon-pause { display: none; }
+		.music-toggle[aria-pressed="true"] .music-icon-play { display: none; }
+		.music-toggle[aria-pressed="true"] .music-icon-pause { display: block; }
 		@keyframes vinyl-spin { to { transform: rotate(360deg); } }
 		[hidden] { display: none !important; }
 		.ambient-flowers {
@@ -353,6 +357,7 @@
 			line-height: .96;
 			text-shadow: 0 5px 30px rgba(0, 0, 0, .18), 0 0 34px rgba(225, 175, 132, .16);
 		}
+		.hero h1:focus { outline: none; }
 		.hero h1 span {
 			display: block;
 			margin-top: 15px;
@@ -440,13 +445,29 @@
 		.detail-card {
 			position: relative;
 			z-index: 2;
+			overflow: hidden;
 			padding: 27px 22px;
 			border: 1px solid #ecdcdd;
 			border-radius: 18px;
-			background: rgba(255, 255, 255, .76);
+			background:
+				radial-gradient(ellipse at 100% 0, rgba(242, 223, 226, .8), transparent 58%),
+				linear-gradient(145deg, rgba(255, 250, 245, .97), rgba(255, 255, 255, .88));
 			text-align: center;
 			transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 		}
+		.detail-card::before {
+			position: absolute;
+			top: -42px;
+			right: -34px;
+			width: 90px;
+			aspect-ratio: 1;
+			border: 1px solid rgba(201, 163, 95, .18);
+			border-radius: 50%;
+			box-shadow: 0 0 0 9px rgba(201, 163, 95, .035), 0 0 0 19px rgba(201, 163, 95, .025);
+			content: "";
+			pointer-events: none;
+		}
+		.detail-card > * { position: relative; }
 		.detail-card:hover { transform: translateY(-6px); border-color: #d9b795; box-shadow: 0 16px 30px rgba(74, 24, 52, .1); }
 		.detail-card:nth-child(2) { transition-delay: .08s; }
 		.detail-card:nth-child(3) { transition-delay: .16s; }
@@ -663,6 +684,12 @@
 		<symbol id="icon-sparkle" viewBox="0 0 48 48">
 			<path d="M24 4c2.4 12.5 7.5 17.6 20 20-12.5 2.4-17.6 7.5-20 20C21.6 31.5 16.5 26.4 4 24 16.5 21.6 21.6 16.5 24 4Z"></path>
 		</symbol>
+		<symbol id="icon-play" viewBox="0 0 24 24">
+			<path d="M7 4.8v14.4L19 12 7 4.8Z"></path>
+		</symbol>
+		<symbol id="icon-pause" viewBox="0 0 24 24">
+			<path d="M6 5h4v14H6zM14 5h4v14h-4z"></path>
+		</symbol>
 	</svg>
 
 	<div class="letter-screen" id="letterScreen" role="dialog" aria-modal="true" aria-labelledby="letterTitle" aria-describedby="letterMessage">
@@ -692,7 +719,12 @@
 	</div>
 	<div class="music-controls" aria-label="Controles de música">
 		<button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Reproducir música">
-			<span class="vinyl-disc" aria-hidden="true"><span class="vinyl-label">♫</span></span>
+			<span class="vinyl-disc" aria-hidden="true">
+				<span class="vinyl-label">
+					<svg class="music-icon music-icon-play"><use href="#icon-play"></use></svg>
+					<svg class="music-icon music-icon-pause"><use href="#icon-pause"></use></svg>
+				</span>
+			</span>
 		</button>
 		<span class="sr-only" id="musicStatus" role="status" aria-live="polite"></span>
 		<audio id="personalMusic" preload="none" src="The%20Weeknd%20-%20Blinding%20Lights%20%28Instrumental%29.mp3"></audio>
@@ -791,7 +823,7 @@
 					<article class="detail-card reveal">
 						<svg class="detail-icon" aria-hidden="true" focusable="false"><use href="#icon-dress"></use></svg>
 						<h3>Vestimenta</h3>
-						<p><strong>Formal</strong><br>El rojo está reservado para la quinceañera.</p>
+						<p><strong>Normal</strong><br>El rojo está reservado para la quinceañera.</p>
 					</article>
 					<article class="detail-card reveal">
 						<svg class="detail-icon" aria-hidden="true" focusable="false"><use href="#icon-pool"></use></svg>
@@ -812,7 +844,7 @@
 					<span class="gift-icon" aria-hidden="true"><svg><use href="#icon-gift"></use></svg></span>
 					<p class="kicker">Sugerencia de regalo</p>
 					<h2 id="giftTitle">Tu presencia es lo más importante</h2>
-					<p>Tu compañía es el mejor regalo. Si además deseas tener un detalle con Tania, habrá lluvia de sobres. Gracias de corazón por tu cariño y generosidad.</p>
+					<p> Para quienes gusten tener un detalle con la quinceañera, habrá lluvia de sobres.</p>
 					<strong>¡Lo más importante es celebrar juntos!</strong>
 				</div>
 			</div>
@@ -926,7 +958,7 @@
 			if (!event.currentTarget.reportValidity()) return;
 			const name = document.getElementById("guestName").value.trim();
 			const message = `Hola, soy ${name}. Confirmo mi asistencia a los XV de Tania ✨`;
-			const whatsappUrl = new URL("https://wa.me/526673865021");
+			const whatsappUrl = new URL("https://wa.me/528716160844");
 			whatsappUrl.searchParams.set("text", message);
 			window.open(whatsappUrl.href, "_blank", "noopener,noreferrer");
 		});
@@ -936,6 +968,7 @@
 		const musicButton = document.getElementById("musicToggle");
 		const musicStatus = document.getElementById("musicStatus");
 		const personalMusic = document.getElementById("personalMusic");
+		let resumeMusicOnReturn = false;
 
 		function setMusicPlaying(playing) {
 			musicPlaying = playing;
@@ -945,6 +978,10 @@
 
 		async function startPartyMusic() {
 			try {
+				if (document.visibilityState === "hidden") {
+					resumeMusicOnReturn = true;
+					return;
+				}
 				if (personalMusic.error) throw new Error("El navegador no pudo leer el archivo de música.");
 				if (personalMusic.readyState < HTMLMediaElement.HAVE_METADATA) {
 					await new Promise((resolve, reject) => {
@@ -966,14 +1003,45 @@
 				if (personalMusic.currentTime < musicStartTime || personalMusic.ended) {
 					personalMusic.currentTime = musicStartTime;
 				}
+				if (document.visibilityState === "hidden") {
+					resumeMusicOnReturn = true;
+					return;
+				}
+				const isResuming = personalMusic.currentTime > musicStartTime;
 				await personalMusic.play();
-				musicStatus.textContent = "Reproduciendo la canción desde el minuto 1:20.";
+				musicStatus.textContent = isResuming ? "La canción se reanudó." : "Reproduciendo la canción desde el minuto 1:20.";
 				setMusicPlaying(true);
 			} catch (error) {
 				musicStatus.textContent = "No se pudo reproducir el MP3. Verifica que el archivo sea válido y esté junto a esta página.";
 				console.error("No se pudo iniciar la canción:", error);
 			}
 		}
+
+		function pauseMusicForBackground() {
+			if (musicPlaying || !personalMusic.paused) {
+				resumeMusicOnReturn = true;
+				personalMusic.pause();
+				setMusicPlaying(false);
+				musicStatus.textContent = "Música pausada al salir de la pestaña.";
+			}
+		}
+
+		function resumeMusicIfNeeded() {
+			if (resumeMusicOnReturn && document.visibilityState !== "hidden") {
+				resumeMusicOnReturn = false;
+				void startPartyMusic();
+			}
+		}
+
+		document.addEventListener("visibilitychange", () => {
+			if (document.visibilityState === "hidden") {
+				pauseMusicForBackground();
+			} else {
+				resumeMusicIfNeeded();
+			}
+		});
+		window.addEventListener("pagehide", pauseMusicForBackground);
+		window.addEventListener("pageshow", resumeMusicIfNeeded);
 
 		personalMusic.addEventListener("error", () => {
 			musicStatus.textContent = "No se pudo leer el archivo MP3 de música.";
@@ -992,10 +1060,12 @@
 
 		musicButton.addEventListener("click", async () => {
 			if (musicPlaying) {
+				resumeMusicOnReturn = false;
 				personalMusic.pause();
 				setMusicPlaying(false);
 				return;
 			}
+			resumeMusicOnReturn = false;
 			await startPartyMusic();
 		});
 	</script>
